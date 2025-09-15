@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Your Name — Portfolio</title>
+  <meta name="description" content="Portfolio built with HTML, CSS & vanilla JS.">
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <!-- Layered dynamic backgrounds (blob behind particles) -->
+  <canvas id="bg-blob" aria-hidden="true"></canvas>
+  <canvas id="bg-particles" aria-hidden="true"></canvas>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#hero">Your Name</a>
+
+      <nav class="nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <button id="menu-btn" aria-expanded="false" aria-controls="mobile-menu" class="hamburger" aria-label="Open menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="mobile-menu" hidden>
+      <ul>
+        <li><a href="#about" class="mobile-link">About</a></li>
+        <li><a href="#projects" class="mobile-link">Projects</a></li>
+        <li><a href="#skills" class="mobile-link">Skills</a></li>
+        <li><a href="#contact" class="mobile-link">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="hero" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <h1>Hello — I'm <span class="accent">Your Name</span></h1>
+          <p class="lead">I build modern, accessible web apps with performance and thoughtful design. Frontend-focused, but comfortable across the full stack.</p>
+          <div class="hero-ctas">
+            <a class="btn primary" href="#projects">View Projects</a>
+            <a class="btn outline" href="#contact">Contact Me</a>
+          </div>
+          <ul class="hero-meta">
+            <li><strong>Location:</strong> City, Country</li>
+            <li><strong>Availability:</strong> Open to opportunities</li>
+          </ul>
+        </div>
+
+        <div class="hero-image" aria-hidden="true">
+          <!-- Minimal decorative inline SVG portrait -->
+          <svg viewBox="0 0 600 600" class="portrait" width="100%" height="auto" role="img" focusable="false">
+            <defs>
+              <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#06b6d4"/><stop offset="1" stop-color="#0891b2"/></linearGradient>
+            </defs>
+            <rect rx="28" width="100%" height="100%" fill="#071426"></rect>
+            <g transform="translate(60,40)">
+              <circle cx="240" cy="160" r="110" fill="#ffe8d6"></circle>
+              <rect x="150" y="260" width="180" height="140" rx="28" fill="url(#g)" opacity="0.12"/>
+              <path d="M90 420 Q240 360 390 420" stroke="#d1fae5" stroke-width="8" fill="none"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section container">
+      <h2>About me</h2>
+      <p>I’m a web developer who cares about performance, accessibility and thoughtful UX. I enjoy turning designs into reliable, tested code and learning new tools.</p>
+      <div class="about-grid">
+        <div><strong>Experience:</strong> 3+ years building web apps.</div>
+        <div><strong>Stack:</strong> HTML, CSS, JavaScript (vanilla), basic Node.</div>
+      </div>
+    </section>
+
+    <section id="projects" class="section container">
+      <div class="section-header">
+        <h2>Projects</h2>
+        <div class="filters" role="toolbar" aria-label="Project filters">
+          <button data-filter="all" class="filter-btn active">All</button>
+          <button data-filter="frontend" class="filter-btn">Frontend</button>
+          <button data-filter="fullstack" class="filter-btn">Fullstack</button>
+          <button data-filter="uiux" class="filter-btn">UI/UX</button>
+        </div>
+      </div>
+
+      <div id="projects-grid" class="projects-grid" aria-live="polite"></div>
+    </section>
+
+    <section id="skills" class="section container">
+      <h2>Skills</h2>
+      <div class="skills-grid">
+        <div class="skill"><h3>Frontend</h3><p>HTML, CSS (Grid/Flex), JS (ES6+), Accessibility</p></div>
+        <div class="skill"><h3>Design</h3><p>Responsive design, Prototyping, Figma to code</p></div>
+        <div class="skill"><h3>Tooling</h3><p>Git, bundlers, dev tools</p></div>
+      </div>
+    </section>
+
+    <section id="contact" class="section container">
+      <h2>Contact</h2>
+      <p>Want to work together? Send a quick message — I usually reply within 2 business days.</p>
+      <form id="contact-form" class="contact-form" novalidate>
+        <label><span>Name</span><input name="name" type="text" required minlength="2"></label>
+        <label><span>Email</span><input name="email" type="email" required></label>
+        <label><span>Message</span><textarea name="message" rows="5" required minlength="8"></textarea></label>
+        <div class="form-actions">
+          <button type="submit" class="btn primary">Send message</button>
+          <button type="reset" class="btn outline">Reset</button>
+        </div>
+        <p id="form-status" role="status" aria-live="polite" class="form-status"></p>
+      </form>
+    </section>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <p>© <span id="year"></span> Your Name • Built with HTML, CSS & JavaScript</p>
+        <p class="socials"><a href="#" aria-label="GitHub">GitHub</a> · <a href="#" aria-label="LinkedIn">LinkedIn</a> · <a href="#" aria-label="Email">Email</a></p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Project modal -->
+  <div id="project-modal" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button id="modal-close" aria-label="Close dialog" class="modal-close">✕</button>
+      <h3 id="modal-title"></h3>
+      <p id="modal-desc"></p>
+      <div id="modal-links"></div>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
